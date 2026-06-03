@@ -1,0 +1,289 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #17202a;
+  --muted: #687385;
+  --line: #d9dee7;
+  --accent: #146c64;
+  --accent-strong: #0e4f49;
+  --warning: #9a5b00;
+  --danger: #a83232;
+  --placement: #0f6b48;
+  --result: #295d9b;
+  --event: #7a4a12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.appHeader {
+  align-items: center;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px clamp(18px, 5vw, 56px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.appHeader h1 {
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  letter-spacing: 0;
+  line-height: 1.1;
+  margin: 2px 0 0;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav a,
+.button {
+  align-items: center;
+  background: #eef4f3;
+  border: 1px solid #cbdcda;
+  border-radius: 6px;
+  color: var(--accent-strong);
+  display: inline-flex;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 9px 14px;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 28px clamp(16px, 4vw, 44px) 52px;
+}
+
+.toolbar {
+  align-items: end;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr auto auto;
+  margin-bottom: 18px;
+}
+
+.toolbar h2 {
+  font-size: 1.35rem;
+  letter-spacing: 0;
+  margin: 0 0 4px;
+}
+
+.toolbar p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.controlGroup {
+  display: grid;
+  gap: 6px;
+}
+
+.controlGroup label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+select,
+.pageButton {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+.pager {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.pageButton {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.pageButton:disabled {
+  color: #9aa3af;
+  cursor: not-allowed;
+}
+
+.notificationList {
+  display: grid;
+  gap: 10px;
+}
+
+.notificationRow {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto;
+  min-height: 88px;
+  padding: 14px 16px;
+  text-align: left;
+  width: 100%;
+}
+
+.notificationRow:hover {
+  border-color: #b6c5d5;
+}
+
+.notificationRow.unread {
+  border-left-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(20, 108, 100, 0.08);
+}
+
+.notificationRow.viewed {
+  opacity: 0.72;
+}
+
+.notificationMain {
+  min-width: 0;
+}
+
+.notificationTopline {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.badge {
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 6px 9px;
+}
+
+.placement {
+  background: var(--placement);
+}
+
+.result {
+  background: var(--result);
+}
+
+.event {
+  background: var(--event);
+}
+
+.unknown {
+  background: #596170;
+}
+
+.statusPill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+
+.message {
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: 0;
+  line-height: 1.35;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.timestamp {
+  color: var(--muted);
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.rank {
+  align-self: center;
+  color: var(--accent-strong);
+  font-size: 1.1rem;
+  font-weight: 850;
+}
+
+.stateBox {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  padding: 22px;
+}
+
+.stateBox.error {
+  border-color: #efb2b2;
+  color: var(--danger);
+}
+
+@media (max-width: 760px) {
+  .appHeader,
+  .toolbar {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .appHeader {
+    flex-direction: column;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav a {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .notificationRow {
+    grid-template-columns: 1fr;
+  }
+
+  .timestamp {
+    white-space: normal;
+  }
+}
